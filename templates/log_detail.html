@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Request Log Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-8">
+<div class="max-w-6xl mx-auto bg-white p-6 rounded shadow">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">HTTP Request Log Detail</h1>
+        <a href="/dashboard"
+           class="text-blue-600 hover:underline">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <!-- BASIC INFO -->
+    <div class="grid grid-cols-2 gap-4 mb-6">
+        <div>
+            <p><strong>Target:</strong> {{ log.target_ip }}:{{ log.port }}</p>
+            <p><strong>Method:</strong> {{ log.method }}</p>
+            <p><strong>URL:</strong> {{ log.url }}</p>
+        </div>
+        <div>
+            <p><strong>Status:</strong>
+                <span class="font-bold {% if log.response_status >= 400 %}text-red-600{% else %}text-green-600{% endif %}">
+                    {{ log.response_status }}
+                </span>
+            </p>
+            <p><strong>Response Time:</strong> {{ log.response_time_ms }} ms</p>
+            <p><strong>Created:</strong> {{ log.created_at }}</p>
+        </div>
+    </div>
+
+    <!-- REQUEST -->
+    <h2 class="text-xl font-semibold mt-6 mb-2">Request Headers</h2>
+    <pre class="bg-gray-900 text-green-300 p-4 rounded text-sm overflow-x-auto">
+{{ log.request_headers }}
+    </pre>
+
+    <h2 class="text-xl font-semibold mt-6 mb-2">Request Body</h2>
+    <pre class="bg-gray-900 text-green-300 p-4 rounded text-sm overflow-x-auto">
+{{ log.request_body or "— Empty —" }}
+    </pre>
+
+    <!-- RESPONSE -->
+    <h2 class="text-xl font-semibold mt-6 mb-2">Response Headers</h2>
+    <pre class="bg-gray-900 text-blue-300 p-4 rounded text-sm overflow-x-auto">
+{{ log.response_headers }}
+    </pre>
+
+    <h2 class="text-xl font-semibold mt-6 mb-2">Response Body</h2>
+    <pre class="bg-gray-900 text-yellow-300 p-4 rounded text-sm overflow-x-auto max-h-[400px]">
+{{ log.response_body }}
+    </pre>
+
+</div>
+</body>
+</html>
